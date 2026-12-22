@@ -22,7 +22,7 @@ public partial class BookingsForm : Form
         checkInPicker.ValueChanged += CheckInPicker_ValueChanged;
     }
 
-    private async void BookingsForm_Load(object sender, EventArgs e)
+    private async void BookingsForm_Load(object? sender, EventArgs e)
     {
         await LoadOptions();
         await LoadBookings();
@@ -69,14 +69,14 @@ public partial class BookingsForm : Form
         }
     }
 
-    private void CheckInPicker_ValueChanged(object sender, EventArgs e)
+    private void CheckInPicker_ValueChanged(object? sender, EventArgs e)
     {
         checkOutPicker.MinDate = checkInPicker.Value.Date.AddDays(1);
         if (checkOutPicker.Value.Date <= checkInPicker.Value.Date)
             checkOutPicker.Value = checkOutPicker.MinDate;
     }
 
-    private async void CreateButton_Click(object sender, EventArgs e)
+    private async void CreateButton_Click(object? sender, EventArgs e)
     {
         if (guestBox.SelectedItem is not Guest guest ||
             roomBox.SelectedItem is not RoomChoice room)
@@ -109,7 +109,7 @@ public partial class BookingsForm : Form
     }
 
 
-    private async void CancelButton_Click(object sender, EventArgs e)
+    private async void CancelButton_Click(object? sender, EventArgs e)
     {
         if (bookingsGrid.CurrentRow == null)
         {
