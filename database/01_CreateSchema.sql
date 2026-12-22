@@ -88,33 +88,6 @@ CREATE TABLE dbo.Payments
 GO
 
 
-/* Initial demo data: inserted only when the tables are empty. */
-IF NOT EXISTS (SELECT 1 FROM dbo.Rooms)
-BEGIN
-    INSERT INTO dbo.Rooms (RoomNumber, RoomType, PricePerNight, Capacity, IsActive)
-    VALUES
-        (N'101', N'Single', 85.00, 1, 1),
-        (N'102', N'Double', 120.00, 2, 1),
-        (N'201', N'Family', 185.00, 4, 1),
-        (N'301', N'Suite', 260.00, 2, 1);
-END;
-GO
-
-IF NOT EXISTS (SELECT 1 FROM dbo.Guests)
-BEGIN
-    INSERT INTO dbo.Guests (FullName, PhoneNumber, Email)
-    VALUES (N'Alex Morgan', N'+995 555 010101', N'alex@example.com'),
-           (N'Maria Smith', N'+995 555 020202', N'maria@example.com');
-END;
-GO
-
-IF NOT EXISTS (SELECT 1 FROM dbo.StaffMembers)
-BEGIN
-    INSERT INTO dbo.StaffMembers (FullName, PhoneNumber, Position)
-    VALUES (N'Jordan Lee', N'+995 555 030303', N'Receptionist');
-END;
-GO
-
 CREATE INDEX IX_Bookings_Room_Dates
     ON dbo.Bookings(RoomId, CheckInDate, CheckOutDate)
     INCLUDE (Status);
