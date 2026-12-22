@@ -87,6 +87,34 @@ CREATE TABLE dbo.Payments
 );
 GO
 
+
+/* Initial demo data: inserted only when the tables are empty. */
+IF NOT EXISTS (SELECT 1 FROM dbo.Rooms)
+BEGIN
+    INSERT INTO dbo.Rooms (RoomNumber, RoomType, PricePerNight, Capacity, IsActive)
+    VALUES
+        (N'101', N'Single', 85.00, 1, 1),
+        (N'102', N'Double', 120.00, 2, 1),
+        (N'201', N'Family', 185.00, 4, 1),
+        (N'301', N'Suite', 260.00, 2, 1);
+END;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM dbo.Guests)
+BEGIN
+    INSERT INTO dbo.Guests (FullName, PhoneNumber, Email)
+    VALUES (N'Alex Morgan', N'+995 555 010101', N'alex@example.com'),
+           (N'Maria Smith', N'+995 555 020202', N'maria@example.com');
+END;
+GO
+
+IF NOT EXISTS (SELECT 1 FROM dbo.StaffMembers)
+BEGIN
+    INSERT INTO dbo.StaffMembers (FullName, PhoneNumber, Position)
+    VALUES (N'Jordan Lee', N'+995 555 030303', N'Receptionist');
+END;
+GO
+
 CREATE INDEX IX_Bookings_Room_Dates
     ON dbo.Bookings(RoomId, CheckInDate, CheckOutDate)
     INCLUDE (Status);
@@ -98,6 +126,26 @@ GO
 
 CREATE INDEX IX_Payments_BookingId
     ON dbo.Payments(BookingId);
+GO
+
+CREATE OR ALTER FUNCTION dbo.fn_CalculateBookingTotal
+(
+    @RoomId INT,
+    @CheckInDate DATE,
+    @CheckOutDate DATE
+)
+RETURNS DECIMAL(12,2)
+AS
+BEGIN
+    DECLARE @TotalAmount DECIMAL(12,2);
+
+    SELECT @TotalAmount =
+        DATEDIFF(DAY, @CheckInDate, @CheckOutDate) * PricePerNight
+    FROM dbo.Rooms
+    WHERE RoomId = @RoomId;
+
+    RETURN ISNULL(@TotalAmount, 0);
+END;
 GO
 
 CREATE OR ALTER VIEW dbo.v_BookingSummary
@@ -158,8 +206,7 @@ BEGIN
     )
         THROW 50004, 'Room is already booked for the selected dates.', 1;
 
-    SET @TotalAmount =
-        DATEDIFF(DAY, @CheckInDate, @CheckOutDate) * @PricePerNight;
+    SET @TotalAmount = dbo.fn_CalculateBookingTotal(@RoomId, @CheckInDate, @CheckOutDate);
 
     INSERT INTO dbo.Bookings
         (GuestId, RoomId, CreatedByStaffId, CheckInDate, CheckOutDate, TotalAmount)
