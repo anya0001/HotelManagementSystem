@@ -1,6 +1,6 @@
 namespace HotelManagementSystem;
 
-partial class MainForm
+public partial class MainForm
 {
     private System.ComponentModel.IContainer components = null;
     private Panel headerPanel;
