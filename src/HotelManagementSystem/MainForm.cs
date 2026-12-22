@@ -10,8 +10,8 @@ public class MainForm : Form
     private readonly BindingSource _roomsSource = new();
     private readonly Label _statusLabel = new();
     private readonly TextBox _searchBox = new();
-    private readonly Button _editButton;
-    private readonly Button _deleteButton;
+    private Button _editButton = new();
+    private Button _deleteButton = new();
     private List<Room> _rooms = new();
 
     public MainForm()
