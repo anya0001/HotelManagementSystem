@@ -22,6 +22,9 @@
     <Compile Update="RoomDialog.Designer.cs">
       <DependentUpon>RoomDialog.cs</DependentUpon>
     </Compile>
+    <Compile Update="GuestsForm.Designer.cs">
+      <DependentUpon>GuestsForm.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>
