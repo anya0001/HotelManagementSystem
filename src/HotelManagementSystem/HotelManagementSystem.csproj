@@ -25,6 +25,9 @@
     <Compile Update="GuestsForm.Designer.cs">
       <DependentUpon>GuestsForm.cs</DependentUpon>
     </Compile>
+    <Compile Update="BookingsForm.Designer.cs">
+      <DependentUpon>BookingsForm.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>
