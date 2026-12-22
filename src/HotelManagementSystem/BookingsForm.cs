@@ -13,7 +13,6 @@ public partial class BookingsForm : Form
         InitializeComponent();
         createButton.Click += CreateButton_Click;
         cancelButton.Click += CancelButton_Click;
-        exportButton.Click += ExportButton_Click;
         Load += BookingsForm_Load;
 
         checkInPicker.MinDate = DateTime.Today;
@@ -109,54 +108,6 @@ public partial class BookingsForm : Form
         }
     }
 
-
-    private void ExportButton_Click(object sender, EventArgs e)
-    {
-        if (bookingsGrid.Rows.Count == 0)
-        {
-            MessageBox.Show("There are no bookings to export.");
-            return;
-        }
-
-        using SaveFileDialog dialog = new SaveFileDialog();
-        dialog.Filter = "CSV file (*.csv)|*.csv";
-        dialog.FileName = "Bookings.csv";
-
-        if (dialog.ShowDialog() != DialogResult.OK)
-            return;
-
-        try
-        {
-            using StreamWriter writer = new StreamWriter(dialog.FileName);
-
-            List<string> headers = new List<string>();
-            foreach (DataGridViewColumn column in bookingsGrid.Columns)
-                headers.Add(CsvValue(column.HeaderText));
-
-            writer.WriteLine(string.Join(",", headers));
-
-            foreach (DataGridViewRow row in bookingsGrid.Rows)
-            {
-                List<string> values = new List<string>();
-                foreach (DataGridViewCell cell in row.Cells)
-                    values.Add(CsvValue(cell.Value));
-
-                writer.WriteLine(string.Join(",", values));
-            }
-
-            MessageBox.Show("Bookings exported successfully.");
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "Export failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
-    private string CsvValue(object? value)
-    {
-        string text = Convert.ToString(value) ?? "";
-        return "\"" + text.Replace("\"", "\"\"") + "\"";
-    }
 
     private async void CancelButton_Click(object sender, EventArgs e)
     {
