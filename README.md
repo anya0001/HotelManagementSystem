@@ -1,32 +1,31 @@
 # Hotel Management System
 
-C# Windows Forms application for managing the core operations of a small hotel.
+A C# Windows Forms desktop application for managing hotel rooms, guests, staff, bookings, and payments.
 
 ## Technology
 
 - C# / .NET 8
 - Windows Forms
-- SQL Server
+- SQL Server Express LocalDB
 - Microsoft.Data.SqlClient
 
-## Current stage
-
-This repository is being developed incrementally as an Object-Oriented Programming course project. The first stage establishes the solution structure, core domain classes, and a small Windows Forms interface.
-
-## Run
+## Run the project
 
 1. Install Visual Studio 2022 with the **.NET desktop development** workload.
-2. Open `HotelManagementSystem.sln`.
-3. Restore NuGet packages.
-4. Set `HotelManagementSystem` as the startup project.
-5. Run the application.
+2. Install **SQL Server Express LocalDB** (Visual Studio Installer may offer it under Individual components).
+3. Open `database/01_CreateSchema.sql` in SSMS connected to `(localdb)\MSSQLLocalDB` and execute it.
+4. Open `HotelManagementSystem.sln`.
+5. Restore NuGet packages and run the `HotelManagementSystem` project.
 
-The SQL Server schema and database integration will be added in the next implementation stage.
+See [database/README.md](database/README.md) for database setup details.
 
 ## Course concepts
 
-The implementation is designed to demonstrate the course topics in a practical context: classes and objects, encapsulation, constructors, method overloading, inheritance, polymorphism, static members, exception handling, file I/O, events, properties, LINQ, Windows Forms, and threads. Concepts will be introduced only where they make sense in the application.
+The project demonstrates classes and objects, encapsulation, constructors, method overloading, inheritance, polymorphism, namespaces, static members, exception handling, file I/O, delegates, events, properties, LINQ, Windows Forms, and threads. Database design includes tables, constraints, indexes, a view, and a stored procedure.
 
-## Development approach
+## Project structure
 
-The project is intentionally built in small stages. Each stage should remain understandable and should be reviewed and tested before expanding the application.
+- `src/HotelManagementSystem/Domain` — business entities and enums.
+- `src/HotelManagementSystem/Data` — database connection and data access.
+- `src/HotelManagementSystem/Services` — business rules.
+- `database` — SQL Server schema and setup instructions.
