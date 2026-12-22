@@ -22,7 +22,7 @@ public partial class GuestsForm : Form
         Load += GuestsForm_Load;
     }
 
-    private async void GuestsForm_Load(object sender, EventArgs e)
+    private async void GuestsForm_Load(object? sender, EventArgs e)
     {
         await LoadGuests();
     }
@@ -52,7 +52,7 @@ public partial class GuestsForm : Form
         }
     }
 
-    private void GuestsGrid_SelectionChanged(object sender, EventArgs e)
+    private void GuestsGrid_SelectionChanged(object? sender, EventArgs e)
     {
         Guest? guest = SelectedGuest;
         if (guest == null)
@@ -74,7 +74,7 @@ public partial class GuestsForm : Form
         return new Guest(nameBox.Text.Trim(), phoneBox.Text.Trim(), emailBox.Text.Trim(), guestId);
     }
 
-    private async void AddButton_Click(object sender, EventArgs e)
+    private async void AddButton_Click(object? sender, EventArgs e)
     {
         try
         {
@@ -88,7 +88,7 @@ public partial class GuestsForm : Form
         }
     }
 
-    private async void UpdateButton_Click(object sender, EventArgs e)
+    private async void UpdateButton_Click(object? sender, EventArgs e)
     {
         Guest? selected = SelectedGuest;
         if (selected == null)
@@ -108,7 +108,7 @@ public partial class GuestsForm : Form
         }
     }
 
-    private async void DeleteButton_Click(object sender, EventArgs e)
+    private async void DeleteButton_Click(object? sender, EventArgs e)
     {
         Guest? selected = SelectedGuest;
         if (selected == null)
@@ -135,7 +135,7 @@ public partial class GuestsForm : Form
         }
     }
 
-    private void ClearButton_Click(object sender, EventArgs e)
+    private void ClearButton_Click(object? sender, EventArgs e)
     {
         ClearFields();
         guestsGrid.ClearSelection();
