@@ -9,6 +9,9 @@ public class MainForm : Form
     private readonly DataGridView _roomsGrid = new();
     private readonly BindingSource _roomsSource = new();
     private readonly Label _statusLabel = new();
+    private readonly TextBox _searchBox = new();
+    private readonly Button _editButton;
+    private readonly Button _deleteButton;
     private List<Room> _rooms = new();
 
     public MainForm()
@@ -59,42 +62,109 @@ public class MainForm : Form
             WrapContents = false
         };
 
-        toolbar.Controls.Add(CreateButton("Add room", AddRoom_Click));
-        toolbar.Controls.Add(CreateButton("Edit selected", EditRoom_Click));
-        toolbar.Controls.Add(CreateButton("Delete selected", DeleteRoom_Click));
+        toolbar.Controls.Add(CreateButton("Add room", AddRoom_Click, Color.FromArgb(41, 112, 82)));
+        _editButton = CreateButton("Edit selected", EditRoom_Click);
+        _deleteButton = CreateButton("Delete selected", DeleteRoom_Click, Color.FromArgb(166, 65, 65));
+        toolbar.Controls.Add(_editButton);
+        toolbar.Controls.Add(_deleteButton);
         toolbar.Controls.Add(CreateButton("Refresh", async (_, _) => await LoadRoomsAsync()));
+
+        var searchPanel = new Panel
+        {
+            Dock = DockStyle.Top,
+            Height = 58,
+            Padding = new Padding(20, 10, 20, 8),
+            BackColor = Color.FromArgb(245, 247, 250)
+        };
+        searchPanel.Controls.Add(new Label
+        {
+            Text = "Search rooms",
+            AutoSize = true,
+            Location = new Point(20, 17),
+            ForeColor = Color.FromArgb(55, 65, 81)
+        });
+        _searchBox.Location = new Point(135, 11);
+        _searchBox.Width = 300;
+        _searchBox.PlaceholderText = "Room number or room type...";
+        _searchBox.BorderStyle = BorderStyle.FixedSingle;
+        _searchBox.TextChanged += (_, _) => ApplyRoomFilter();
+        searchPanel.Controls.Add(_searchBox);
 
         _roomsGrid.Dock = DockStyle.Fill;
         _roomsGrid.AutoGenerateColumns = false;
         _roomsGrid.AllowUserToAddRows = false;
+        _roomsGrid.AllowUserToDeleteRows = false;
         _roomsGrid.ReadOnly = true;
         _roomsGrid.RowHeadersVisible = false;
         _roomsGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         _roomsGrid.MultiSelect = false;
         _roomsGrid.BackgroundColor = Color.White;
         _roomsGrid.BorderStyle = BorderStyle.None;
+        _roomsGrid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+        _roomsGrid.GridColor = Color.FromArgb(232, 236, 241);
         _roomsGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        _roomsGrid.ColumnHeadersHeight = 42;
-        _roomsGrid.RowTemplate.Height = 36;
+        _roomsGrid.ColumnHeadersHeight = 44;
+        _roomsGrid.RowTemplate.Height = 40;
+        _roomsGrid.EnableHeadersVisualStyles = false;
+        _roomsGrid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(235, 240, 246);
+        _roomsGrid.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(31, 52, 78);
+        _roomsGrid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 10, FontStyle.Bold);
+        _roomsGrid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(218, 232, 246);
+        _roomsGrid.DefaultCellStyle.SelectionForeColor = Color.FromArgb(31, 52, 78);
+        _roomsGrid.DefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
+        _roomsGrid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(249, 251, 253);
 
-        _roomsGrid.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Room", DataPropertyName = nameof(Room.RoomNumber) });
-        _roomsGrid.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Type", DataPropertyName = nameof(Room.Type) });
         _roomsGrid.Columns.Add(new DataGridViewTextBoxColumn
         {
-            HeaderText = "Price / night (GEL)",
-            DataPropertyName = nameof(Room.PricePerNight),
-            DefaultCellStyle = new DataGridViewCellStyle { Format = "N2" }
+            HeaderText = "Room",
+            DataPropertyName = nameof(Room.RoomNumber),
+            FillWeight = 16
         });
-        _roomsGrid.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Capacity", DataPropertyName = nameof(Room.Capacity) });
-        _roomsGrid.Columns.Add(new DataGridViewCheckBoxColumn { HeaderText = "Active", DataPropertyName = nameof(Room.IsActive) });
+        _roomsGrid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            HeaderText = "Type",
+            DataPropertyName = nameof(Room.Type),
+            FillWeight = 22
+        });
+        _roomsGrid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            HeaderText = "Price per night",
+            DataPropertyName = nameof(Room.PricePerNight),
+            FillWeight = 28,
+            MinimumWidth = 170,
+            DefaultCellStyle = new DataGridViewCellStyle
+            {
+                Format = "N2 'GEL'",
+                Alignment = DataGridViewContentAlignment.MiddleRight
+            }
+        });
+        _roomsGrid.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            HeaderText = "Capacity",
+            DataPropertyName = nameof(Room.Capacity),
+            FillWeight = 16
+        });
+        _roomsGrid.Columns.Add(new DataGridViewCheckBoxColumn
+        {
+            HeaderText = "Active",
+            DataPropertyName = nameof(Room.IsActive),
+            FillWeight = 18
+        });
 
         _roomsSource.DataSource = _rooms;
         _roomsGrid.DataSource = _roomsSource;
+        _roomsGrid.SelectionChanged += (_, _) => UpdateSelectionButtons();
+        _roomsGrid.CellDoubleClick += (_, e) =>
+        {
+            if (e.RowIndex >= 0)
+                EditRoom_Click(this, EventArgs.Empty);
+        };
 
         _statusLabel.Dock = DockStyle.Bottom;
-        _statusLabel.Height = 32;
-        _statusLabel.Padding = new Padding(20, 6, 0, 0);
+        _statusLabel.Height = 34;
+        _statusLabel.Padding = new Padding(20, 7, 0, 0);
         _statusLabel.ForeColor = Color.FromArgb(75, 85, 99);
+        _statusLabel.BackColor = Color.White;
         _statusLabel.Text = "Connecting to database...";
 
         var body = new Panel { Dock = DockStyle.Fill, Padding = new Padding(20) };
@@ -102,11 +172,14 @@ public class MainForm : Form
 
         Controls.Add(body);
         Controls.Add(_statusLabel);
+        Controls.Add(searchPanel);
         Controls.Add(toolbar);
         Controls.Add(header);
+
+        UpdateSelectionButtons();
     }
 
-    private static Button CreateButton(string text, EventHandler onClick)
+    private static Button CreateButton(string text, EventHandler onClick, Color? color = null)
     {
         var button = new Button
         {
@@ -115,7 +188,7 @@ public class MainForm : Form
             Height = 36,
             Margin = new Padding(0, 0, 10, 0),
             FlatStyle = FlatStyle.Flat,
-            BackColor = Color.FromArgb(41, 92, 132),
+            BackColor = color ?? Color.FromArgb(41, 92, 132),
             ForeColor = Color.White,
             Cursor = Cursors.Hand
         };
@@ -129,19 +202,41 @@ public class MainForm : Form
         try
         {
             _rooms = await _roomRepository.GetAllAsync();
-            _roomsSource.DataSource = _rooms;
-            _roomsSource.ResetBindings(false);
-            _statusLabel.Text = $"Connected | {_rooms.Count} room(s)";
+            ApplyRoomFilter();
+            _statusLabel.Text = $"Connected  |  {_rooms.Count} room(s)";
         }
         catch (Exception ex)
         {
             _statusLabel.Text = "Database connection failed.";
             MessageBox.Show(
-                "Could not load rooms from SQL Server LocalDB. Make sure LocalDB is installed and database/01_CreateSchema.sql has been executed.\n\n" + ex.Message,
+                "Could not load rooms from the local database.\n\n" + ex.Message,
                 "Database error",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }
+    }
+
+    private void ApplyRoomFilter()
+    {
+        var query = _searchBox.Text.Trim();
+        var filteredRooms = string.IsNullOrWhiteSpace(query)
+            ? _rooms
+            : _rooms.Where(room =>
+                room.RoomNumber.ToString().Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                room.Type.ToString().Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+
+        _roomsSource.DataSource = filteredRooms;
+        _roomsSource.ResetBindings(false);
+        UpdateSelectionButtons();
+    }
+
+    private void UpdateSelectionButtons()
+    {
+        var hasSelection = SelectedRoom is not null;
+        if (_editButton is not null)
+            _editButton.Enabled = hasSelection;
+        if (_deleteButton is not null)
+            _deleteButton.Enabled = hasSelection;
     }
 
     private Room? SelectedRoom => _roomsGrid.CurrentRow?.DataBoundItem as Room;
@@ -167,10 +262,7 @@ public class MainForm : Form
     {
         var selected = SelectedRoom;
         if (selected is null)
-        {
-            MessageBox.Show("Select a room first.");
             return;
-        }
 
         using var dialog = new RoomDialog(selected);
         if (dialog.ShowDialog(this) != DialogResult.OK || dialog.Result is null)
@@ -191,16 +283,14 @@ public class MainForm : Form
     {
         var selected = SelectedRoom;
         if (selected is null)
-        {
-            MessageBox.Show("Select a room first.");
             return;
-        }
 
         var answer = MessageBox.Show(
-            $"Delete room {selected.RoomNumber}?",
+            $"Delete room {selected.RoomNumber}? This action cannot be undone.",
             "Confirm deletion",
             MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question);
+            MessageBoxIcon.Warning,
+            MessageBoxDefaultButton.Button2);
 
         if (answer != DialogResult.Yes)
             return;
