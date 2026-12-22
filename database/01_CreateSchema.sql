@@ -39,23 +39,12 @@ CREATE TABLE dbo.Guests
 );
 GO
 
-CREATE TABLE dbo.StaffMembers
-(
-    StaffId INT IDENTITY(1,1) CONSTRAINT PK_StaffMembers PRIMARY KEY,
-    FullName NVARCHAR(100) NOT NULL,
-    PhoneNumber NVARCHAR(30) NOT NULL,
-    Position NVARCHAR(50) NOT NULL,
-    HireDate DATE NOT NULL CONSTRAINT DF_StaffMembers_HireDate DEFAULT (CONVERT(date, GETDATE())),
-    IsActive BIT NOT NULL CONSTRAINT DF_StaffMembers_IsActive DEFAULT (1)
-);
-GO
 
 CREATE TABLE dbo.Bookings
 (
     BookingId INT IDENTITY(1,1) CONSTRAINT PK_Bookings PRIMARY KEY,
     GuestId INT NOT NULL,
     RoomId INT NOT NULL,
-    CreatedByStaffId INT NULL,
     CheckInDate DATE NOT NULL,
     CheckOutDate DATE NOT NULL,
     Status NVARCHAR(20) NOT NULL CONSTRAINT DF_Bookings_Status DEFAULT (N'Reserved'),
@@ -64,26 +53,10 @@ CREATE TABLE dbo.Bookings
 
     CONSTRAINT FK_Bookings_Guests FOREIGN KEY (GuestId) REFERENCES dbo.Guests(GuestId),
     CONSTRAINT FK_Bookings_Rooms FOREIGN KEY (RoomId) REFERENCES dbo.Rooms(RoomId),
-    CONSTRAINT FK_Bookings_StaffMembers FOREIGN KEY (CreatedByStaffId) REFERENCES dbo.StaffMembers(StaffId),
     CONSTRAINT CK_Bookings_Dates CHECK (CheckOutDate > CheckInDate),
     CONSTRAINT CK_Bookings_TotalAmount CHECK (TotalAmount >= 0),
     CONSTRAINT CK_Bookings_Status CHECK
         (Status IN (N'Reserved', N'CheckedIn', N'CheckedOut', N'Cancelled'))
-);
-GO
-
-CREATE TABLE dbo.Payments
-(
-    PaymentId INT IDENTITY(1,1) CONSTRAINT PK_Payments PRIMARY KEY,
-    BookingId INT NOT NULL,
-    Amount DECIMAL(12,2) NOT NULL,
-    PaymentDate DATETIME2 NOT NULL CONSTRAINT DF_Payments_PaymentDate DEFAULT (SYSUTCDATETIME()),
-    PaymentMethod NVARCHAR(20) NOT NULL,
-
-    CONSTRAINT FK_Payments_Bookings FOREIGN KEY (BookingId) REFERENCES dbo.Bookings(BookingId),
-    CONSTRAINT CK_Payments_Amount CHECK (Amount > 0),
-    CONSTRAINT CK_Payments_Method CHECK
-        (PaymentMethod IN (N'Cash', N'Card', N'Transfer'))
 );
 GO
 
@@ -97,9 +70,6 @@ CREATE INDEX IX_Bookings_GuestId
     ON dbo.Bookings(GuestId);
 GO
 
-CREATE INDEX IX_Payments_BookingId
-    ON dbo.Payments(BookingId);
-GO
 
 CREATE OR ALTER FUNCTION dbo.fn_CalculateBookingTotal
 (
@@ -144,7 +114,6 @@ CREATE OR ALTER PROCEDURE dbo.usp_CreateBooking
     @RoomId INT,
     @CheckInDate DATE,
     @CheckOutDate DATE,
-    @CreatedByStaffId INT = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -182,9 +151,9 @@ BEGIN
     SET @TotalAmount = dbo.fn_CalculateBookingTotal(@RoomId, @CheckInDate, @CheckOutDate);
 
     INSERT INTO dbo.Bookings
-        (GuestId, RoomId, CreatedByStaffId, CheckInDate, CheckOutDate, TotalAmount)
+        (GuestId, RoomId, CheckInDate, CheckOutDate, TotalAmount)
     VALUES
-        (@GuestId, @RoomId, @CreatedByStaffId, @CheckInDate, @CheckOutDate, @TotalAmount);
+        (@GuestId, @RoomId, @CheckInDate, @CheckOutDate, @TotalAmount);
 
     DECLARE @NewBookingId INT = CONVERT(INT, SCOPE_IDENTITY());
 
