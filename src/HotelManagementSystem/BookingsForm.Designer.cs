@@ -14,7 +14,6 @@ public partial class BookingsForm
     private DateTimePicker checkOutPicker;
     private Button createButton;
     private Button cancelButton;
-    private Button exportButton;
     private DataGridView bookingsGrid;
     private Label statusLabel;
 
@@ -40,7 +39,6 @@ public partial class BookingsForm
         checkOutPicker = new DateTimePicker();
         createButton = new Button();
         cancelButton = new Button();
-        exportButton = new Button();
         bookingsGrid = new DataGridView();
         statusLabel = new Label();
 
@@ -110,14 +108,6 @@ public partial class BookingsForm
         cancelButton.Text = "Cancel booking";
         cancelButton.UseVisualStyleBackColor = false;
 
-        exportButton.BackColor = Color.FromArgb(41, 92, 132);
-        exportButton.FlatStyle = FlatStyle.Flat;
-        exportButton.FlatAppearance.BorderSize = 0;
-        exportButton.ForeColor = Color.White;
-        exportButton.Location = new Point(190, 480);
-        exportButton.Size = new Size(145, 36);
-        exportButton.Text = "Export CSV";
-        exportButton.UseVisualStyleBackColor = false;
 
         statusLabel.AutoSize = true;
         statusLabel.Location = new Point(355, 490);
@@ -139,7 +129,6 @@ public partial class BookingsForm
         Controls.Add(createButton);
         Controls.Add(bookingsGrid);
         Controls.Add(cancelButton);
-        Controls.Add(exportButton);
         Controls.Add(statusLabel);
         Font = new Font("Segoe UI", 10F);
         MinimumSize = new Size(910, 590);
