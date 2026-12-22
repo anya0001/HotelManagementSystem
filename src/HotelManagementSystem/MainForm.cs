@@ -1,5 +1,4 @@
 using HotelManagementSystem.Domain;
-using HotelManagementSystem.Services;
 
 namespace HotelManagementSystem;
 
@@ -8,7 +7,6 @@ public class MainForm : Form
     private readonly DataGridView _roomsGrid = new();
     private readonly BindingSource _roomsSource = new();
     private readonly List<Room> _rooms = new();
-    private readonly BookingService _bookingService = new();
 
     public MainForm()
     {
