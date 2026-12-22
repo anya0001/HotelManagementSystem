@@ -30,13 +30,13 @@ public partial class RoomDialog : Form
         saveButton.Click += SaveButton_Click;
     }
 
-    private void SaveButton_Click(object sender, EventArgs e)
+    private void SaveButton_Click(object? sender, EventArgs e)
     {
         try
         {
             Result = new Room(
                 (int)roomNumberBox.Value,
-                (RoomType)roomTypeBox.SelectedItem,
+                (RoomType)roomTypeBox.SelectedItem!,
                 priceBox.Value,
                 (int)capacityBox.Value);
 
