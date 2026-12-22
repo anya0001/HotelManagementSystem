@@ -12,6 +12,7 @@ public partial class MainForm
     private Button deleteButton;
     private Button refreshButton;
     private Button guestsButton;
+    private Button bookingsButton;
     private Panel searchPanel;
     private Label searchLabel;
     private TextBox searchBox;
@@ -39,6 +40,7 @@ public partial class MainForm
         deleteButton = new Button();
         refreshButton = new Button();
         guestsButton = new Button();
+        bookingsButton = new Button();
         searchPanel = new Panel();
         searchLabel = new Label();
         searchBox = new TextBox();
@@ -76,6 +78,7 @@ public partial class MainForm
         toolbarPanel.Controls.Add(deleteButton);
         toolbarPanel.Controls.Add(refreshButton);
         toolbarPanel.Controls.Add(guestsButton);
+        toolbarPanel.Controls.Add(bookingsButton);
         toolbarPanel.Dock = DockStyle.Top;
         toolbarPanel.Height = 62;
         toolbarPanel.Padding = new Padding(20, 12, 20, 8);
@@ -124,6 +127,15 @@ public partial class MainForm
         guestsButton.Size = new Size(145, 36);
         guestsButton.Text = "Manage guests";
         guestsButton.UseVisualStyleBackColor = false;
+
+        bookingsButton.BackColor = Color.FromArgb(31, 52, 78);
+        bookingsButton.FlatStyle = FlatStyle.Flat;
+        bookingsButton.FlatAppearance.BorderSize = 0;
+        bookingsButton.ForeColor = Color.White;
+        bookingsButton.Location = new Point(760, 12);
+        bookingsButton.Size = new Size(145, 36);
+        bookingsButton.Text = "Manage bookings";
+        bookingsButton.UseVisualStyleBackColor = false;
 
         searchPanel.BackColor = Color.FromArgb(245, 247, 250);
         searchPanel.Controls.Add(searchLabel);
@@ -175,10 +187,10 @@ public partial class MainForm
             HeaderText = "Type", DataPropertyName = "Type", FillWeight = 22
         });
         roomsGrid.Columns.Add(new DataGridViewTextBoxColumn {
-            HeaderText = "Price per night", DataPropertyName = "PricePerNight", FillWeight = 28,
+            HeaderText = "Price per night (GEL)", DataPropertyName = "PricePerNight", FillWeight = 28,
             MinimumWidth = 170,
             DefaultCellStyle = new DataGridViewCellStyle {
-                Format = "N2 'GEL'", Alignment = DataGridViewContentAlignment.MiddleRight
+                Format = "N2", Alignment = DataGridViewContentAlignment.MiddleRight
             }
         });
         roomsGrid.Columns.Add(new DataGridViewTextBoxColumn {
@@ -209,6 +221,7 @@ public partial class MainForm
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Hotel Management System";
+        bookingsButton.Click += BookingsButton_Click;
         Shown += MainForm_Shown;
 
         headerPanel.ResumeLayout(false);
