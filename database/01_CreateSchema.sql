@@ -113,7 +113,7 @@ CREATE OR ALTER PROCEDURE dbo.usp_CreateBooking
     @GuestId INT,
     @RoomId INT,
     @CheckInDate DATE,
-    @CheckOutDate DATE,
+    @CheckOutDate DATE
 AS
 BEGIN
     SET NOCOUNT ON;
