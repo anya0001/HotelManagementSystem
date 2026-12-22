@@ -11,6 +11,7 @@ public partial class MainForm
     private Button editButton;
     private Button deleteButton;
     private Button refreshButton;
+    private Button guestsButton;
     private Panel searchPanel;
     private Label searchLabel;
     private TextBox searchBox;
@@ -37,6 +38,7 @@ public partial class MainForm
         editButton = new Button();
         deleteButton = new Button();
         refreshButton = new Button();
+        guestsButton = new Button();
         searchPanel = new Panel();
         searchLabel = new Label();
         searchBox = new TextBox();
@@ -73,6 +75,7 @@ public partial class MainForm
         toolbarPanel.Controls.Add(editButton);
         toolbarPanel.Controls.Add(deleteButton);
         toolbarPanel.Controls.Add(refreshButton);
+        toolbarPanel.Controls.Add(guestsButton);
         toolbarPanel.Dock = DockStyle.Top;
         toolbarPanel.Height = 62;
         toolbarPanel.Padding = new Padding(20, 12, 20, 8);
@@ -112,6 +115,15 @@ public partial class MainForm
         refreshButton.Size = new Size(110, 36);
         refreshButton.Text = "Refresh";
         refreshButton.UseVisualStyleBackColor = false;
+
+        guestsButton.BackColor = Color.FromArgb(31, 52, 78);
+        guestsButton.FlatStyle = FlatStyle.Flat;
+        guestsButton.FlatAppearance.BorderSize = 0;
+        guestsButton.ForeColor = Color.White;
+        guestsButton.Location = new Point(605, 12);
+        guestsButton.Size = new Size(145, 36);
+        guestsButton.Text = "Manage guests";
+        guestsButton.UseVisualStyleBackColor = false;
 
         searchPanel.BackColor = Color.FromArgb(245, 247, 250);
         searchPanel.Controls.Add(searchLabel);
