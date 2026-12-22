@@ -13,6 +13,8 @@ public partial class BookingsForm : Form
         InitializeComponent();
         createButton.Click += CreateButton_Click;
         cancelButton.Click += CancelButton_Click;
+        checkInButton.Click += CheckInButton_Click;
+        checkOutButton.Click += CheckOutButton_Click;
         Load += BookingsForm_Load;
 
         checkInPicker.MinDate = DateTime.Today;
@@ -144,5 +146,66 @@ public partial class BookingsForm : Form
         {
             MessageBox.Show(ex.Message, "Could not cancel booking", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+    }
+
+
+    private async void CheckInButton_Click(object? sender, EventArgs e)
+    {
+        if (!TryGetSelectedBooking(out int bookingId, out string status))
+            return;
+
+        if (status != "Reserved")
+        {
+            MessageBox.Show("Only reserved bookings can be checked in.");
+            return;
+        }
+
+        try
+        {
+            await _bookingRepository.CheckInAsync(bookingId);
+            await LoadBookings();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Could not check in", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    private async void CheckOutButton_Click(object? sender, EventArgs e)
+    {
+        if (!TryGetSelectedBooking(out int bookingId, out string status))
+            return;
+
+        if (status != "CheckedIn")
+        {
+            MessageBox.Show("Only checked-in bookings can be checked out.");
+            return;
+        }
+
+        try
+        {
+            await _bookingRepository.CheckOutAsync(bookingId);
+            await LoadBookings();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Could not check out", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    private bool TryGetSelectedBooking(out int bookingId, out string status)
+    {
+        bookingId = 0;
+        status = "";
+
+        if (bookingsGrid.CurrentRow == null)
+        {
+            MessageBox.Show("Select a booking first.");
+            return false;
+        }
+
+        bookingId = Convert.ToInt32(bookingsGrid.CurrentRow.Cells["BookingId"].Value);
+        status = Convert.ToString(bookingsGrid.CurrentRow.Cells["Status"].Value) ?? "";
+        return true;
     }
 }
