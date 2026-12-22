@@ -14,6 +14,8 @@ public partial class BookingsForm
     private DateTimePicker checkOutPicker;
     private Button createButton;
     private Button cancelButton;
+    private Button checkInButton;
+    private Button checkOutButton;
     private DataGridView bookingsGrid;
     private Label statusLabel;
 
@@ -39,6 +41,8 @@ public partial class BookingsForm
         checkOutPicker = new DateTimePicker();
         createButton = new Button();
         cancelButton = new Button();
+        checkInButton = new Button();
+        checkOutButton = new Button();
         bookingsGrid = new DataGridView();
         statusLabel = new Label();
 
@@ -109,8 +113,26 @@ public partial class BookingsForm
         cancelButton.UseVisualStyleBackColor = false;
 
 
+        checkInButton.BackColor = Color.FromArgb(41, 112, 82);
+        checkInButton.FlatStyle = FlatStyle.Flat;
+        checkInButton.FlatAppearance.BorderSize = 0;
+        checkInButton.ForeColor = Color.White;
+        checkInButton.Location = new Point(190, 480);
+        checkInButton.Size = new Size(130, 36);
+        checkInButton.Text = "Check in";
+        checkInButton.UseVisualStyleBackColor = false;
+
+        checkOutButton.BackColor = Color.FromArgb(49, 91, 140);
+        checkOutButton.FlatStyle = FlatStyle.Flat;
+        checkOutButton.FlatAppearance.BorderSize = 0;
+        checkOutButton.ForeColor = Color.White;
+        checkOutButton.Location = new Point(334, 480);
+        checkOutButton.Size = new Size(130, 36);
+        checkOutButton.Text = "Check out";
+        checkOutButton.UseVisualStyleBackColor = false;
+
         statusLabel.AutoSize = true;
-        statusLabel.Location = new Point(355, 490);
+        statusLabel.Location = new Point(500, 490);
         statusLabel.Text = "Loading bookings...";
 
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -129,6 +151,8 @@ public partial class BookingsForm
         Controls.Add(createButton);
         Controls.Add(bookingsGrid);
         Controls.Add(cancelButton);
+        Controls.Add(checkInButton);
+        Controls.Add(checkOutButton);
         Controls.Add(statusLabel);
         Font = new Font("Segoe UI", 10F);
         MinimumSize = new Size(910, 590);
