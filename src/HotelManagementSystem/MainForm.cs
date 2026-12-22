@@ -90,7 +90,7 @@ public partial class MainForm : Form
             EditRoom_Click(sender, e);
     }
 
-    private Room SelectedRoom
+    private Room? SelectedRoom
     {
         get
         {
