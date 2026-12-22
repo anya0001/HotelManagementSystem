@@ -4,11 +4,12 @@ namespace HotelManagementSystem;
 
 public partial class RoomDialog : Form
 {
-    public Room Result { get; private set; }
+    public Room? Result { get; private set; }
 
-    public RoomDialog(Room room = null)
+    public RoomDialog(Room? room = null)
     {
         InitializeComponent();
+        roomTypeBox.DataSource = Enum.GetValues(typeof(RoomType));
 
         if (room == null)
         {
