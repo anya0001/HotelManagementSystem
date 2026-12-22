@@ -15,4 +15,13 @@
                       LogicalName="HotelManagementSystem.Database.01_CreateSchema.sql" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="RoomDialog.Designer.cs">
+      <DependentUpon>RoomDialog.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
 </Project>
