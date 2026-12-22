@@ -75,16 +75,37 @@ public class BookingRepository
 
     public async Task CancelAsync(int bookingId)
     {
+        await UpdateStatusAsync(bookingId, "Reserved", "Cancelled",
+            "Only reserved bookings can be cancelled.");
+    }
+
+    public async Task CheckInAsync(int bookingId)
+    {
+        await UpdateStatusAsync(bookingId, "Reserved", "CheckedIn",
+            "Only reserved bookings can be checked in.");
+    }
+
+    public async Task CheckOutAsync(int bookingId)
+    {
+        await UpdateStatusAsync(bookingId, "CheckedIn", "CheckedOut",
+            "Only checked-in bookings can be checked out.");
+    }
+
+    private async Task UpdateStatusAsync(
+        int bookingId, string currentStatus, string newStatus, string errorMessage)
+    {
         const string sql = @"UPDATE dbo.Bookings
-                             SET Status = N'Cancelled'
-                             WHERE BookingId = @BookingId AND Status = N'Reserved';";
+                             SET Status = @NewStatus
+                             WHERE BookingId = @BookingId AND Status = @CurrentStatus;";
 
         await using SqlConnection connection = DatabaseConnection.Create();
         await connection.OpenAsync();
         await using SqlCommand command = new SqlCommand(sql, connection);
         command.Parameters.AddWithValue("@BookingId", bookingId);
+        command.Parameters.AddWithValue("@CurrentStatus", currentStatus);
+        command.Parameters.AddWithValue("@NewStatus", newStatus);
 
         if (await command.ExecuteNonQueryAsync() == 0)
-            throw new InvalidOperationException("Only reserved bookings can be cancelled.");
+            throw new InvalidOperationException(errorMessage);
     }
 }
