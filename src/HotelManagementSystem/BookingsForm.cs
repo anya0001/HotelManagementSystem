@@ -1,3 +1,4 @@
+using System.IO;
 using HotelManagementSystem.Data;
 using HotelManagementSystem.Domain;
 
@@ -15,6 +16,7 @@ public partial class BookingsForm : Form
         cancelButton.Click += CancelButton_Click;
         checkInButton.Click += CheckInButton_Click;
         checkOutButton.Click += CheckOutButton_Click;
+        saveReceiptButton.Click += SaveReceiptButton_Click;
         Load += BookingsForm_Load;
 
         checkInPicker.MinDate = DateTime.Today;
@@ -190,6 +192,47 @@ public partial class BookingsForm : Form
         catch (Exception ex)
         {
             MessageBox.Show(ex.Message, "Could not check out", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+    }
+
+    private void SaveReceiptButton_Click(object? sender, EventArgs e)
+    {
+        if (bookingsGrid.CurrentRow == null)
+        {
+            MessageBox.Show("Select a booking first.");
+            return;
+        }
+
+        DataGridViewRow row = bookingsGrid.CurrentRow;
+        string receipt =
+            "HOTEL BOOKING RECEIPT" + Environment.NewLine +
+            "---------------------" + Environment.NewLine +
+            "Booking: " + row.Cells["BookingId"].Value + Environment.NewLine +
+            "Guest: " + row.Cells["GuestName"].Value + Environment.NewLine +
+            "Room: " + row.Cells["RoomNumber"].Value + Environment.NewLine +
+            "Room type: " + row.Cells["RoomType"].Value + Environment.NewLine +
+            "Check-in: " + Convert.ToDateTime(row.Cells["CheckInDate"].Value).ToShortDateString() + Environment.NewLine +
+            "Check-out: " + Convert.ToDateTime(row.Cells["CheckOutDate"].Value).ToShortDateString() + Environment.NewLine +
+            "Nights: " + row.Cells["NumberOfNights"].Value + Environment.NewLine +
+            "Total: " + Convert.ToDecimal(row.Cells["TotalAmount"].Value).ToString("N2") + " GEL" + Environment.NewLine +
+            "Status: " + row.Cells["Status"].Value + Environment.NewLine;
+
+        using SaveFileDialog dialog = new SaveFileDialog();
+        dialog.Title = "Save booking receipt";
+        dialog.Filter = "Text files (*.txt)|*.txt";
+        dialog.FileName = "Booking-" + row.Cells["BookingId"].Value + ".txt";
+
+        if (dialog.ShowDialog() != DialogResult.OK)
+            return;
+
+        try
+        {
+            File.WriteAllText(dialog.FileName, receipt);
+            MessageBox.Show("Receipt saved successfully.", "Hotel Management");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Could not save receipt", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
