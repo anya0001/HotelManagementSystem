@@ -4,7 +4,6 @@ namespace HotelManagementSystem.Data;
 
 public static class DatabaseConnection
 {
-    // LocalDB uses the current Windows account, so no username or password is needed.
     private const string ConnectionString =
         @"Server=(localdb)\MSSQLLocalDB;Database=HotelManagementDb;Integrated Security=True;TrustServerCertificate=True;";
 
@@ -13,17 +12,13 @@ public static class DatabaseConnection
         return new SqlConnection(ConnectionString);
     }
 
-    public static async Task<bool> CanConnectAsync()
+    public static SqlConnection CreateMaster()
     {
-        try
+        var builder = new SqlConnectionStringBuilder(ConnectionString)
         {
-            await using var connection = Create();
-            await connection.OpenAsync();
-            return true;
-        }
-        catch (SqlException)
-        {
-            return false;
-        }
+            InitialCatalog = "master"
+        };
+
+        return new SqlConnection(builder.ConnectionString);
     }
 }
