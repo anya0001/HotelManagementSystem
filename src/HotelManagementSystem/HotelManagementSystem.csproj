@@ -10,6 +10,9 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.3" />
+    <EmbeddedResource Include="../../database/01_CreateSchema.sql"
+                      Link="Database/01_CreateSchema.sql"
+                      LogicalName="HotelManagementSystem.Database.01_CreateSchema.sql" />
   </ItemGroup>
 
 </Project>
