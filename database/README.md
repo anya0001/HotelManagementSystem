@@ -1,17 +1,31 @@
-# Database setup
+# Database setup (SQL Server LocalDB)
 
-1. Open SQL Server Management Studio (SSMS).
-2. Connect to your SQL Server instance.
-3. Open and execute `01_CreateSchema.sql`.
-4. The script creates the `HotelManagementDb` database, core tables, constraints, indexes, a booking summary view, and a booking stored procedure.
+The desktop application connects to this local SQL Server instance:
 
-The application is not connected to this database yet. Database access will be implemented as a separate stage so the domain classes and SQL responsibilities stay clear.
+`(localdb)\MSSQLLocalDB`
 
-## Main relationships
+## 1. Install the database engine
 
-- One guest can have many bookings.
-- One room can appear in many bookings over time.
-- One staff member can create many bookings.
-- One booking can have many payments.
+Install **SQL Server Express LocalDB**. It is often available through Visual Studio Installer under Individual components. SQL Server Management Studio (SSMS) is optional but makes running and inspecting the script easier.
 
-The stored procedure checks date overlap before creating a booking.
+## 2. Create the database
+
+Open SSMS, connect to `(localdb)\MSSQLLocalDB`, open `01_CreateSchema.sql`, and execute the whole script.
+
+The script creates `HotelManagementDb`, its tables and constraints, indexes, a booking summary view, and the booking stored procedure.
+
+## 3. Run the application
+
+Open `HotelManagementSystem.sln` in Visual Studio and run the project. The application uses Windows Integrated Authentication; no database username or password is required.
+
+If LocalDB is installed but the instance has not been started, open Command Prompt and run:
+
+```powershell
+sqllocaldb start MSSQLLocalDB
+```
+
+To check whether the instance exists:
+
+```powershell
+sqllocaldb info
+```
