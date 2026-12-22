@@ -33,6 +33,12 @@ public partial class MainForm : Form
         form.ShowDialog(this);
     }
 
+    private void BookingsButton_Click(object sender, EventArgs e)
+    {
+        using BookingsForm form = new BookingsForm();
+        form.ShowDialog(this);
+    }
+
     private async void MainForm_Shown(object sender, EventArgs e)
     {
         await LoadRooms();
