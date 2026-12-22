@@ -5,13 +5,13 @@ namespace HotelManagementSystem;
 internal static class Program
 {
     [STAThread]
-    private static async Task Main()
+    private static void Main()
     {
         ApplicationConfiguration.Initialize();
 
         try
         {
-            await DatabaseInitializer.InitializeAsync();
+            DatabaseInitializer.InitializeAsync().GetAwaiter().GetResult();
         }
         catch (Exception ex)
         {
