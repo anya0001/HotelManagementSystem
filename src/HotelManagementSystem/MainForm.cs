@@ -19,11 +19,18 @@ public partial class MainForm : Form
         editButton.Click += EditRoom_Click;
         deleteButton.Click += DeleteRoom_Click;
         refreshButton.Click += RefreshButton_Click;
+        guestsButton.Click += GuestsButton_Click;
         searchBox.TextChanged += SearchBox_TextChanged;
         roomsGrid.SelectionChanged += RoomsGrid_SelectionChanged;
         roomsGrid.CellDoubleClick += RoomsGrid_CellDoubleClick;
 
         UpdateSelectionButtons();
+    }
+
+    private void GuestsButton_Click(object sender, EventArgs e)
+    {
+        using GuestsForm form = new GuestsForm();
+        form.ShowDialog(this);
     }
 
     private async void MainForm_Shown(object sender, EventArgs e)
@@ -129,7 +136,7 @@ public partial class MainForm : Form
 
     private async void EditRoom_Click(object sender, EventArgs e)
     {
-        Room selected = SelectedRoom;
+        Room? selected = SelectedRoom;
         if (selected == null)
             return;
 
@@ -152,7 +159,7 @@ public partial class MainForm : Form
 
     private async void DeleteRoom_Click(object sender, EventArgs e)
     {
-        Room selected = SelectedRoom;
+        Room? selected = SelectedRoom;
         if (selected == null)
             return;
 
