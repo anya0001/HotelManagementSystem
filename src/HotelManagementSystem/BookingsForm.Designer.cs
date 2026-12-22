@@ -16,6 +16,7 @@ public partial class BookingsForm
     private Button cancelButton;
     private Button checkInButton;
     private Button checkOutButton;
+    private Button saveReceiptButton;
     private DataGridView bookingsGrid;
     private Label statusLabel;
 
@@ -43,6 +44,7 @@ public partial class BookingsForm
         cancelButton = new Button();
         checkInButton = new Button();
         checkOutButton = new Button();
+        saveReceiptButton = new Button();
         bookingsGrid = new DataGridView();
         statusLabel = new Label();
 
@@ -131,8 +133,17 @@ public partial class BookingsForm
         checkOutButton.Text = "Check out";
         checkOutButton.UseVisualStyleBackColor = false;
 
+        saveReceiptButton.BackColor = Color.FromArgb(76, 91, 112);
+        saveReceiptButton.FlatStyle = FlatStyle.Flat;
+        saveReceiptButton.FlatAppearance.BorderSize = 0;
+        saveReceiptButton.ForeColor = Color.White;
+        saveReceiptButton.Location = new Point(478, 480);
+        saveReceiptButton.Size = new Size(150, 36);
+        saveReceiptButton.Text = "Save receipt";
+        saveReceiptButton.UseVisualStyleBackColor = false;
+
         statusLabel.AutoSize = true;
-        statusLabel.Location = new Point(500, 490);
+        statusLabel.Location = new Point(650, 490);
         statusLabel.Text = "Loading bookings...";
 
         AutoScaleDimensions = new SizeF(7F, 15F);
@@ -153,6 +164,7 @@ public partial class BookingsForm
         Controls.Add(cancelButton);
         Controls.Add(checkInButton);
         Controls.Add(checkOutButton);
+        Controls.Add(saveReceiptButton);
         Controls.Add(statusLabel);
         Font = new Font("Segoe UI", 10F);
         MinimumSize = new Size(910, 590);
