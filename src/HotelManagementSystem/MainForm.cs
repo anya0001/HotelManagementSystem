@@ -27,24 +27,24 @@ public partial class MainForm : Form
         UpdateSelectionButtons();
     }
 
-    private void GuestsButton_Click(object sender, EventArgs e)
+    private void GuestsButton_Click(object? sender, EventArgs e)
     {
         using GuestsForm form = new GuestsForm();
         form.ShowDialog(this);
     }
 
-    private void BookingsButton_Click(object sender, EventArgs e)
+    private void BookingsButton_Click(object? sender, EventArgs e)
     {
         using BookingsForm form = new BookingsForm();
         form.ShowDialog(this);
     }
 
-    private async void MainForm_Shown(object sender, EventArgs e)
+    private async void MainForm_Shown(object? sender, EventArgs e)
     {
         await LoadRooms();
     }
 
-    private async void RefreshButton_Click(object sender, EventArgs e)
+    private async void RefreshButton_Click(object? sender, EventArgs e)
     {
         await LoadRooms();
     }
@@ -87,17 +87,17 @@ public partial class MainForm : Form
         UpdateSelectionButtons();
     }
 
-    private void SearchBox_TextChanged(object sender, EventArgs e)
+    private void SearchBox_TextChanged(object? sender, EventArgs e)
     {
         ApplyRoomFilter();
     }
 
-    private void RoomsGrid_SelectionChanged(object sender, EventArgs e)
+    private void RoomsGrid_SelectionChanged(object? sender, EventArgs e)
     {
         UpdateSelectionButtons();
     }
 
-    private void RoomsGrid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+    private void RoomsGrid_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
     {
         if (e.RowIndex >= 0)
             EditRoom_Click(sender, e);
@@ -121,7 +121,7 @@ public partial class MainForm : Form
         deleteButton.Enabled = hasSelection;
     }
 
-    private async void AddRoom_Click(object sender, EventArgs e)
+    private async void AddRoom_Click(object? sender, EventArgs e)
     {
         using (RoomDialog dialog = new RoomDialog())
         {
@@ -140,7 +140,7 @@ public partial class MainForm : Form
         }
     }
 
-    private async void EditRoom_Click(object sender, EventArgs e)
+    private async void EditRoom_Click(object? sender, EventArgs e)
     {
         Room? selected = SelectedRoom;
         if (selected == null)
@@ -163,7 +163,7 @@ public partial class MainForm : Form
         }
     }
 
-    private async void DeleteRoom_Click(object sender, EventArgs e)
+    private async void DeleteRoom_Click(object? sender, EventArgs e)
     {
         Room? selected = SelectedRoom;
         if (selected == null)
