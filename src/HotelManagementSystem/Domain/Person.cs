@@ -2,8 +2,8 @@ namespace HotelManagementSystem.Domain;
 
 public abstract class Person
 {
-    private string _fullName;
-    private string _phoneNumber;
+    private string _fullName = string.Empty;
+    private string _phoneNumber = string.Empty;
 
     protected Person(string fullName, string phoneNumber)
     {
