@@ -1,6 +1,6 @@
 namespace HotelManagementSystem;
 
-partial class RoomDialog
+public partial class RoomDialog
 {
     private System.ComponentModel.IContainer components = null;
     private Label roomNumberLabel;
