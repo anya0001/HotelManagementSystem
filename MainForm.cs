@@ -11,9 +11,9 @@ public partial class MainForm : Form
 
     private void UpdateSummary()
     {
-        roomsLabel.Text = "Rooms: " + HotelData.Rooms.Count;
-        guestsLabel.Text = "Guests: " + HotelData.Guests.Count;
-        bookingsLabel.Text = "Bookings: " + HotelData.Bookings.Count;
+        roomsLabel.Text = HotelData.Rooms.Count.ToString();
+        guestsLabel.Text = HotelData.Guests.Count.ToString();
+        bookingsLabel.Text = HotelData.Bookings.Count.ToString();
     }
 
     private void roomsButton_Click(object sender, EventArgs e)
