@@ -18,7 +18,8 @@ public partial class GuestsForm : Form
     {
         if (string.IsNullOrWhiteSpace(nameBox.Text) || string.IsNullOrWhiteSpace(phoneBox.Text))
         {
-            MessageBox.Show("Enter the guest name and phone number.");
+            MessageBox.Show("Enter the guest name and phone number.", "Check the details",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
 
@@ -27,6 +28,7 @@ public partial class GuestsForm : Form
         RefreshGuests();
         nameBox.Clear();
         phoneBox.Clear();
+        nameBox.Focus();
     }
 
     private void deleteButton_Click(object sender, EventArgs e)
@@ -34,9 +36,15 @@ public partial class GuestsForm : Form
         if (guestsGrid.CurrentRow?.DataBoundItem is not Guest selected) return;
         if (HotelData.Bookings.Any(b => b.GuestId == selected.Id && b.Status != "Cancelled"))
         {
-            MessageBox.Show("This guest has a booking and cannot be deleted.");
+            MessageBox.Show("This guest has a booking and cannot be deleted.", "Guest in use",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
+
+        var answer = MessageBox.Show($"Delete guest {selected.FullName}?", "Confirm deletion",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        if (answer != DialogResult.Yes) return;
+
         HotelData.Guests.RemoveAll(g => g.Id == selected.Id);
         HotelData.Changed();
         RefreshGuests();
